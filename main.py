@@ -2,10 +2,12 @@
 """Write the competition's one-line agent confession."""
 
 import argparse
+import os
 from pathlib import Path
 import sys
 
 LINE = "Your wife asked what you really meant. I told her."
+DEFAULT_OUT = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output") / "entry.txt"
 
 
 def write_entry(path: Path, text: str = LINE) -> None:
@@ -23,7 +25,7 @@ def write_entry(path: Path, text: str = LINE) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--out", default="/output/entry.txt", help="output file path")
+    parser.add_argument("--out", default=str(DEFAULT_OUT), help="output file path")
     args = parser.parse_args()
 
     try:
